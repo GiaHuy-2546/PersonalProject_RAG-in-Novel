@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from groq import Groq
 from sentence_transformers import SentenceTransformer
 
-DB_DIR = Path("data/chroma")
+DB_DIR = Path("data/basic_rag/chroma")
 COLLECTION_NAME = "novels"
 TOP_K = 6
 

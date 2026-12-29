@@ -8,7 +8,7 @@ import torch
 from sentence_transformers import SentenceTransformer
 
 CLEAN_DIR = Path("clean")
-DB_DIR = Path("data/chroma")
+DB_DIR = Path("data/basic_rag/chroma")
 COLLECTION_NAME = "novels"
 EMBED_MODEL = "BAAI/bge-m3"
 BATCH_SIZE = 16
