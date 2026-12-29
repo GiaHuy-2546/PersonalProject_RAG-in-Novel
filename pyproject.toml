@@ -1,0 +1,11 @@
+[project]
+name = "novel-rag"
+version = "0.1.0"
+description = "Simple RAG pipeline for novels with ChromaDB, multilingual embeddings, and Groq API"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.0.0",
+    "sentence-transformers>=3.0.0",
+    "groq>=0.11.0",
+    "python-dotenv>=1.0.0",
+]

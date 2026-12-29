@@ -1,0 +1,66 @@
+[
+  {
+    "id": "q1_pharaon",
+    "lang": "vi",
+    "type": "fact",
+    "question": "Con tàu Edmond Dantès đi về cảng Marseilles ở đầu truyện tên là gì và xuất phát từ những cảng nào?",
+    "expected_chapters": [1],
+    "expected_answer": "Con tàu ba buồm tên là Pharaon, đến từ Smyrna, Trieste và Naples."
+  },
+  {
+    "id": "q2_danglars_motive",
+    "lang": "vi",
+    "type": "reasoning",
+    "question": "Vì sao Danglars ganh ghét và hãm hại Edmond Dantès?",
+    "expected_chapters": [3, 4],
+    "expected_answer": "Danglars đố kỵ với thành công và triển vọng làm thuyền trưởng của Dantès (cũng như việc Dantès sắp cưới Mercédès), nên đã xúi giục/soạn thư vu khống Dantès là người của phe Bonapartist để loại bỏ anh."
+  },
+  {
+    "id": "q3_escape",
+    "lang": "vi",
+    "type": "event",
+    "question": "Edmond Dantès đã trốn thoát khỏi lâu đài Château d'If bằng cách nào?",
+    "expected_chapters": [20, 21],
+    "expected_answer": "Anh tráo chỗ với thi thể của tu sĩ Abbé Faria trong bao tải liệm, bị phu đào huyệt buộc quả đạn 36 pound vào chân và ném xuống biển, sau đó cắt dây/bao tải bằng dao để tự giải thoát và bơi đi."
+  },
+  {
+    "id": "q4_cell_numbers",
+    "lang": "vi",
+    "type": "fact",
+    "question": "Trong ngục Château d'If, số phòng giam của Edmond Dantès và tu sĩ Faria là bao nhiêu?",
+    "expected_chapters": [15],
+    "expected_answer": "Số 34 (Edmond Dantès) và số 27 (Abbé Faria)."
+  },
+  {
+    "id": "q5_spada_treasure",
+    "lang": "en",
+    "type": "fact",
+    "question": "Who told Edmond Dantès about the Spada treasure, and what was that person's connection to Cardinal Spada?",
+    "expected_chapters": [18],
+    "expected_answer": "Abbé Faria told Dantès about the treasure; he had been the secretary and intimate friend of Cardinal Spada."
+  },
+  {
+    "id": "q6_tiboulen",
+    "lang": "en",
+    "type": "event",
+    "question": "How did Dantès free himself from the thirty-six-pound shot after being thrown into the sea, and which island did he swim to?",
+    "expected_chapters": [20, 21],
+    "expected_answer": "He ripped open the sack and cut the cord holding the shot with his knife/sharp tool, then swam to the island of Tiboulen."
+  },
+  {
+    "id": "q7_brucine",
+    "lang": "en",
+    "type": "detail",
+    "question": "What poison was in the mixture Noirtier gave Valentine to build up her resistance against poisoning?",
+    "expected_chapters": [94, 101],
+    "expected_answer": "Brucine."
+  },
+  {
+    "id": "q8_trick_car",
+    "lang": "vi",
+    "type": "unanswerable",
+    "question": "Trong truyện, Edmond Dantès đã mua một chiếc ô tô màu gì khi sống ở Paris?",
+    "expected_chapters": [],
+    "expected_answer": "ABSTAIN: Thông tin này không có trong các đoạn trích / không thể trả lời từ tài liệu (truyện lấy bối cảnh thế kỷ 19, không có ô tô)."
+  }
+]

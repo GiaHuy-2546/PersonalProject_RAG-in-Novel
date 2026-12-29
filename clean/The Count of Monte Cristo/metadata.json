@@ -1,0 +1,826 @@
+{
+  "title": "The Count of Monte Cristo",
+  "author": "Alexandre Dumas",
+  "total_chapters": 117,
+  "chapters": [
+    {
+      "chapter": 1,
+      "volume": "VOLUME ONE",
+      "title": "Marseilles—The Arrival",
+      "file": "chapters/ch_001.txt",
+      "words": 3127
+    },
+    {
+      "chapter": 2,
+      "volume": "VOLUME ONE",
+      "title": "Father and Son",
+      "file": "chapters/ch_002.txt",
+      "words": 2481
+    },
+    {
+      "chapter": 3,
+      "volume": "VOLUME ONE",
+      "title": "The Catalans",
+      "file": "chapters/ch_003.txt",
+      "words": 3870
+    },
+    {
+      "chapter": 4,
+      "volume": "VOLUME ONE",
+      "title": "Conspiracy",
+      "file": "chapters/ch_004.txt",
+      "words": 2207
+    },
+    {
+      "chapter": 5,
+      "volume": "VOLUME ONE",
+      "title": "The Marriage Feast",
+      "file": "chapters/ch_005.txt",
+      "words": 5508
+    },
+    {
+      "chapter": 6,
+      "volume": "VOLUME ONE",
+      "title": "The Deputy Procureur du Roi",
+      "file": "chapters/ch_006.txt",
+      "words": 4171
+    },
+    {
+      "chapter": 7,
+      "volume": "VOLUME ONE",
+      "title": "The Examination",
+      "file": "chapters/ch_007.txt",
+      "words": 3468
+    },
+    {
+      "chapter": 8,
+      "volume": "VOLUME ONE",
+      "title": "The Château d’If",
+      "file": "chapters/ch_008.txt",
+      "words": 3173
+    },
+    {
+      "chapter": 9,
+      "volume": "VOLUME ONE",
+      "title": "The Evening of the Betrothal",
+      "file": "chapters/ch_009.txt",
+      "words": 1822
+    },
+    {
+      "chapter": 10,
+      "volume": "VOLUME ONE",
+      "title": "The King’s Closet at the Tuileries",
+      "file": "chapters/ch_010.txt",
+      "words": 2765
+    },
+    {
+      "chapter": 11,
+      "volume": "VOLUME ONE",
+      "title": "The Corsican Ogre",
+      "file": "chapters/ch_011.txt",
+      "words": 2889
+    },
+    {
+      "chapter": 12,
+      "volume": "VOLUME ONE",
+      "title": "Father and Son",
+      "file": "chapters/ch_012.txt",
+      "words": 2540
+    },
+    {
+      "chapter": 13,
+      "volume": "VOLUME ONE",
+      "title": "The Hundred Days",
+      "file": "chapters/ch_013.txt",
+      "words": 2452
+    },
+    {
+      "chapter": 14,
+      "volume": "VOLUME ONE",
+      "title": "The Two Prisoners",
+      "file": "chapters/ch_014.txt",
+      "words": 3095
+    },
+    {
+      "chapter": 15,
+      "volume": "VOLUME ONE",
+      "title": "Number 34 and Number 27",
+      "file": "chapters/ch_015.txt",
+      "words": 5352
+    },
+    {
+      "chapter": 16,
+      "volume": "VOLUME ONE",
+      "title": "A Learned Italian",
+      "file": "chapters/ch_016.txt",
+      "words": 4153
+    },
+    {
+      "chapter": 17,
+      "volume": "VOLUME ONE",
+      "title": "The Abbé’s Chamber",
+      "file": "chapters/ch_017.txt",
+      "words": 7699
+    },
+    {
+      "chapter": 18,
+      "volume": "VOLUME ONE",
+      "title": "The Treasure",
+      "file": "chapters/ch_018.txt",
+      "words": 4586
+    },
+    {
+      "chapter": 19,
+      "volume": "VOLUME ONE",
+      "title": "The Third Attack",
+      "file": "chapters/ch_019.txt",
+      "words": 3906
+    },
+    {
+      "chapter": 20,
+      "volume": "VOLUME ONE",
+      "title": "The Cemetery of the Château d’If",
+      "file": "chapters/ch_020.txt",
+      "words": 1947
+    },
+    {
+      "chapter": 21,
+      "volume": "VOLUME ONE",
+      "title": "The Island of Tiboulen",
+      "file": "chapters/ch_021.txt",
+      "words": 3702
+    },
+    {
+      "chapter": 22,
+      "volume": "VOLUME ONE",
+      "title": "The Smugglers",
+      "file": "chapters/ch_022.txt",
+      "words": 2926
+    },
+    {
+      "chapter": 23,
+      "volume": "VOLUME ONE",
+      "title": "The Island of Monte Cristo",
+      "file": "chapters/ch_023.txt",
+      "words": 3024
+    },
+    {
+      "chapter": 24,
+      "volume": "VOLUME ONE",
+      "title": "The Secret Cave",
+      "file": "chapters/ch_024.txt",
+      "words": 3164
+    },
+    {
+      "chapter": 25,
+      "volume": "VOLUME ONE",
+      "title": "The Unknown",
+      "file": "chapters/ch_025.txt",
+      "words": 3138
+    },
+    {
+      "chapter": 26,
+      "volume": "VOLUME ONE",
+      "title": "The Pont du Gard Inn",
+      "file": "chapters/ch_026.txt",
+      "words": 5518
+    },
+    {
+      "chapter": 27,
+      "volume": "VOLUME ONE",
+      "title": "The Story",
+      "file": "chapters/ch_027.txt",
+      "words": 5098
+    },
+    {
+      "chapter": 28,
+      "volume": "VOLUME TWO",
+      "title": "The Prison Register",
+      "file": "chapters/ch_028.txt",
+      "words": 2310
+    },
+    {
+      "chapter": 29,
+      "volume": "VOLUME TWO",
+      "title": "The House of Morrel & Son",
+      "file": "chapters/ch_029.txt",
+      "words": 4296
+    },
+    {
+      "chapter": 30,
+      "volume": "VOLUME TWO",
+      "title": "The Fifth of September",
+      "file": "chapters/ch_030.txt",
+      "words": 5606
+    },
+    {
+      "chapter": 31,
+      "volume": "VOLUME TWO",
+      "title": "Italy: Sinbad the Sailor",
+      "file": "chapters/ch_031.txt",
+      "words": 8585
+    },
+    {
+      "chapter": 32,
+      "volume": "VOLUME TWO",
+      "title": "The Waking",
+      "file": "chapters/ch_032.txt",
+      "words": 2263
+    },
+    {
+      "chapter": 33,
+      "volume": "VOLUME TWO",
+      "title": "Roman Bandits",
+      "file": "chapters/ch_033.txt",
+      "words": 10949
+    },
+    {
+      "chapter": 34,
+      "volume": "VOLUME TWO",
+      "title": "The Colosseum",
+      "file": "chapters/ch_034.txt",
+      "words": 10752
+    },
+    {
+      "chapter": 35,
+      "volume": "VOLUME TWO",
+      "title": "La Mazzolata",
+      "file": "chapters/ch_035.txt",
+      "words": 5279
+    },
+    {
+      "chapter": 36,
+      "volume": "VOLUME TWO",
+      "title": "The Carnival at Rome",
+      "file": "chapters/ch_036.txt",
+      "words": 6340
+    },
+    {
+      "chapter": 37,
+      "volume": "VOLUME TWO",
+      "title": "The Catacombs of Saint Sebastian",
+      "file": "chapters/ch_037.txt",
+      "words": 5970
+    },
+    {
+      "chapter": 38,
+      "volume": "VOLUME TWO",
+      "title": "The Rendezvous",
+      "file": "chapters/ch_038.txt",
+      "words": 3072
+    },
+    {
+      "chapter": 39,
+      "volume": "VOLUME TWO",
+      "title": "The Guests",
+      "file": "chapters/ch_039.txt",
+      "words": 2719
+    },
+    {
+      "chapter": 40,
+      "volume": "VOLUME TWO",
+      "title": "The Breakfast",
+      "file": "chapters/ch_040.txt",
+      "words": 8246
+    },
+    {
+      "chapter": 41,
+      "volume": "VOLUME TWO",
+      "title": "The Presentation",
+      "file": "chapters/ch_041.txt",
+      "words": 5053
+    },
+    {
+      "chapter": 42,
+      "volume": "VOLUME TWO",
+      "title": "Monsieur Bertuccio",
+      "file": "chapters/ch_042.txt",
+      "words": 1583
+    },
+    {
+      "chapter": 43,
+      "volume": "VOLUME TWO",
+      "title": "The House at Auteuil",
+      "file": "chapters/ch_043.txt",
+      "words": 2345
+    },
+    {
+      "chapter": 44,
+      "volume": "VOLUME TWO",
+      "title": "The Vendetta",
+      "file": "chapters/ch_044.txt",
+      "words": 8336
+    },
+    {
+      "chapter": 45,
+      "volume": "VOLUME TWO",
+      "title": "The Rain of Blood",
+      "file": "chapters/ch_045.txt",
+      "words": 5324
+    },
+    {
+      "chapter": 46,
+      "volume": "VOLUME TWO",
+      "title": "Unlimited Credit",
+      "file": "chapters/ch_046.txt",
+      "words": 5047
+    },
+    {
+      "chapter": 47,
+      "volume": "VOLUME TWO",
+      "title": "The Dappled Grays",
+      "file": "chapters/ch_047.txt",
+      "words": 5144
+    },
+    {
+      "chapter": 48,
+      "volume": "VOLUME THREE",
+      "title": "Ideology",
+      "file": "chapters/ch_048.txt",
+      "words": 4495
+    },
+    {
+      "chapter": 49,
+      "volume": "VOLUME THREE",
+      "title": "Haydée",
+      "file": "chapters/ch_049.txt",
+      "words": 1896
+    },
+    {
+      "chapter": 50,
+      "volume": "VOLUME THREE",
+      "title": "The Morrel Family",
+      "file": "chapters/ch_050.txt",
+      "words": 3417
+    },
+    {
+      "chapter": 51,
+      "volume": "VOLUME THREE",
+      "title": "Pyramus and Thisbe",
+      "file": "chapters/ch_051.txt",
+      "words": 4894
+    },
+    {
+      "chapter": 52,
+      "volume": "VOLUME THREE",
+      "title": "Toxicology",
+      "file": "chapters/ch_052.txt",
+      "words": 6269
+    },
+    {
+      "chapter": 53,
+      "volume": "VOLUME THREE",
+      "title": "Robert le Diable",
+      "file": "chapters/ch_053.txt",
+      "words": 6101
+    },
+    {
+      "chapter": 54,
+      "volume": "VOLUME THREE",
+      "title": "A Flurry in Stocks",
+      "file": "chapters/ch_054.txt",
+      "words": 4065
+    },
+    {
+      "chapter": 55,
+      "volume": "VOLUME THREE",
+      "title": "Major Cavalcanti",
+      "file": "chapters/ch_055.txt",
+      "words": 3509
+    },
+    {
+      "chapter": 56,
+      "volume": "VOLUME THREE",
+      "title": "Andrea Cavalcanti",
+      "file": "chapters/ch_056.txt",
+      "words": 4360
+    },
+    {
+      "chapter": 57,
+      "volume": "VOLUME THREE",
+      "title": "In the Lucern Patch",
+      "file": "chapters/ch_057.txt",
+      "words": 4391
+    },
+    {
+      "chapter": 58,
+      "volume": "VOLUME THREE",
+      "title": "M. Noirtier de Villefort",
+      "file": "chapters/ch_058.txt",
+      "words": 3276
+    },
+    {
+      "chapter": 59,
+      "volume": "VOLUME THREE",
+      "title": "The Will",
+      "file": "chapters/ch_059.txt",
+      "words": 3032
+    },
+    {
+      "chapter": 60,
+      "volume": "VOLUME THREE",
+      "title": "The Telegraph",
+      "file": "chapters/ch_060.txt",
+      "words": 3606
+    },
+    {
+      "chapter": 61,
+      "volume": "VOLUME THREE",
+      "title": "How a Gardener May Get Rid of the Dormice that Eat His Peaches",
+      "file": "chapters/ch_061.txt",
+      "words": 3025
+    },
+    {
+      "chapter": 62,
+      "volume": "VOLUME THREE",
+      "title": "Ghosts",
+      "file": "chapters/ch_062.txt",
+      "words": 2869
+    },
+    {
+      "chapter": 63,
+      "volume": "VOLUME THREE",
+      "title": "The Dinner",
+      "file": "chapters/ch_063.txt",
+      "words": 3370
+    },
+    {
+      "chapter": 64,
+      "volume": "VOLUME THREE",
+      "title": "The Beggar",
+      "file": "chapters/ch_064.txt",
+      "words": 3040
+    },
+    {
+      "chapter": 65,
+      "volume": "VOLUME THREE",
+      "title": "A Conjugal Scene",
+      "file": "chapters/ch_065.txt",
+      "words": 3566
+    },
+    {
+      "chapter": 66,
+      "volume": "VOLUME THREE",
+      "title": "Matrimonial Projects",
+      "file": "chapters/ch_066.txt",
+      "words": 3266
+    },
+    {
+      "chapter": 67,
+      "volume": "VOLUME THREE",
+      "title": "The Office of the King’s Attorney",
+      "file": "chapters/ch_067.txt",
+      "words": 4222
+    },
+    {
+      "chapter": 68,
+      "volume": "VOLUME THREE",
+      "title": "A Summer Ball",
+      "file": "chapters/ch_068.txt",
+      "words": 2204
+    },
+    {
+      "chapter": 69,
+      "volume": "VOLUME THREE",
+      "title": "The Inquiry",
+      "file": "chapters/ch_069.txt",
+      "words": 3097
+    },
+    {
+      "chapter": 70,
+      "volume": "VOLUME THREE",
+      "title": "The Ball",
+      "file": "chapters/ch_070.txt",
+      "words": 3034
+    },
+    {
+      "chapter": 71,
+      "volume": "VOLUME THREE",
+      "title": "Bread and Salt",
+      "file": "chapters/ch_071.txt",
+      "words": 1324
+    },
+    {
+      "chapter": 72,
+      "volume": "VOLUME THREE",
+      "title": "Madame de Saint-Méran",
+      "file": "chapters/ch_072.txt",
+      "words": 4140
+    },
+    {
+      "chapter": 73,
+      "volume": "VOLUME THREE",
+      "title": "The Promise",
+      "file": "chapters/ch_073.txt",
+      "words": 9246
+    },
+    {
+      "chapter": 74,
+      "volume": "VOLUME FOUR",
+      "title": "The Villefort Family Vault",
+      "file": "chapters/ch_074.txt",
+      "words": 3142
+    },
+    {
+      "chapter": 75,
+      "volume": "VOLUME FOUR",
+      "title": "A Signed Statement",
+      "file": "chapters/ch_075.txt",
+      "words": 3724
+    },
+    {
+      "chapter": 76,
+      "volume": "VOLUME FOUR",
+      "title": "Progress of Cavalcanti the Younger",
+      "file": "chapters/ch_076.txt",
+      "words": 3378
+    },
+    {
+      "chapter": 77,
+      "volume": "VOLUME FOUR",
+      "title": "Haydée",
+      "file": "chapters/ch_077.txt",
+      "words": 8044
+    },
+    {
+      "chapter": 78,
+      "volume": "VOLUME FOUR",
+      "title": "We hear From Yanina",
+      "file": "chapters/ch_078.txt",
+      "words": 7224
+    },
+    {
+      "chapter": 79,
+      "volume": "VOLUME FOUR",
+      "title": "The Lemonade",
+      "file": "chapters/ch_079.txt",
+      "words": 4006
+    },
+    {
+      "chapter": 80,
+      "volume": "VOLUME FOUR",
+      "title": "The Accusation",
+      "file": "chapters/ch_080.txt",
+      "words": 1980
+    },
+    {
+      "chapter": 81,
+      "volume": "VOLUME FOUR",
+      "title": "The Room of the Retired Baker",
+      "file": "chapters/ch_081.txt",
+      "words": 5629
+    },
+    {
+      "chapter": 82,
+      "volume": "VOLUME FOUR",
+      "title": "The Burglary",
+      "file": "chapters/ch_082.txt",
+      "words": 4446
+    },
+    {
+      "chapter": 83,
+      "volume": "VOLUME FOUR",
+      "title": "The Hand of God",
+      "file": "chapters/ch_083.txt",
+      "words": 1992
+    },
+    {
+      "chapter": 84,
+      "volume": "VOLUME FOUR",
+      "title": "Beauchamp",
+      "file": "chapters/ch_084.txt",
+      "words": 2083
+    },
+    {
+      "chapter": 85,
+      "volume": "VOLUME FOUR",
+      "title": "The Journey",
+      "file": "chapters/ch_085.txt",
+      "words": 3412
+    },
+    {
+      "chapter": 86,
+      "volume": "VOLUME FOUR",
+      "title": "The Trial",
+      "file": "chapters/ch_086.txt",
+      "words": 4513
+    },
+    {
+      "chapter": 87,
+      "volume": "VOLUME FOUR",
+      "title": "The Challenge",
+      "file": "chapters/ch_087.txt",
+      "words": 2212
+    },
+    {
+      "chapter": 88,
+      "volume": "VOLUME FOUR",
+      "title": "The Insult",
+      "file": "chapters/ch_088.txt",
+      "words": 3255
+    },
+    {
+      "chapter": 89,
+      "volume": "VOLUME FOUR",
+      "title": "The Night",
+      "file": "chapters/ch_089.txt",
+      "words": 2973
+    },
+    {
+      "chapter": 90,
+      "volume": "VOLUME FOUR",
+      "title": "The Meeting",
+      "file": "chapters/ch_090.txt",
+      "words": 4088
+    },
+    {
+      "chapter": 91,
+      "volume": "VOLUME FOUR",
+      "title": "Mother and Son",
+      "file": "chapters/ch_091.txt",
+      "words": 2225
+    },
+    {
+      "chapter": 92,
+      "volume": "VOLUME FOUR",
+      "title": "The Suicide",
+      "file": "chapters/ch_092.txt",
+      "words": 3071
+    },
+    {
+      "chapter": 93,
+      "volume": "VOLUME FOUR",
+      "title": "Valentine",
+      "file": "chapters/ch_093.txt",
+      "words": 2545
+    },
+    {
+      "chapter": 94,
+      "volume": "VOLUME FOUR",
+      "title": "Maximilian’s Avowal",
+      "file": "chapters/ch_094.txt",
+      "words": 3870
+    },
+    {
+      "chapter": 95,
+      "volume": "VOLUME FOUR",
+      "title": "Father and Daughter",
+      "file": "chapters/ch_095.txt",
+      "words": 3257
+    },
+    {
+      "chapter": 96,
+      "volume": "VOLUME FIVE",
+      "title": "The Contract",
+      "file": "chapters/ch_096.txt",
+      "words": 3695
+    },
+    {
+      "chapter": 97,
+      "volume": "VOLUME FIVE",
+      "title": "The Departure for Belgium",
+      "file": "chapters/ch_097.txt",
+      "words": 2161
+    },
+    {
+      "chapter": 98,
+      "volume": "VOLUME FIVE",
+      "title": "The Bell and Bottle Tavern",
+      "file": "chapters/ch_098.txt",
+      "words": 4415
+    },
+    {
+      "chapter": 99,
+      "volume": "VOLUME FIVE",
+      "title": "The Law",
+      "file": "chapters/ch_099.txt",
+      "words": 3410
+    },
+    {
+      "chapter": 100,
+      "volume": "VOLUME FIVE",
+      "title": "The Apparition",
+      "file": "chapters/ch_100.txt",
+      "words": 2425
+    },
+    {
+      "chapter": 101,
+      "volume": "VOLUME FIVE",
+      "title": "Locusta",
+      "file": "chapters/ch_101.txt",
+      "words": 1902
+    },
+    {
+      "chapter": 102,
+      "volume": "VOLUME FIVE",
+      "title": "Valentine",
+      "file": "chapters/ch_102.txt",
+      "words": 1989
+    },
+    {
+      "chapter": 103,
+      "volume": "VOLUME FIVE",
+      "title": "Maximilian",
+      "file": "chapters/ch_103.txt",
+      "words": 2972
+    },
+    {
+      "chapter": 104,
+      "volume": "VOLUME FIVE",
+      "title": "Danglars’ Signature",
+      "file": "chapters/ch_104.txt",
+      "words": 3509
+    },
+    {
+      "chapter": 105,
+      "volume": "VOLUME FIVE",
+      "title": "The Cemetery of Père-Lachaise",
+      "file": "chapters/ch_105.txt",
+      "words": 4457
+    },
+    {
+      "chapter": 106,
+      "volume": "VOLUME FIVE",
+      "title": "Dividing the Proceeds",
+      "file": "chapters/ch_106.txt",
+      "words": 5268
+    },
+    {
+      "chapter": 107,
+      "volume": "VOLUME FIVE",
+      "title": "The Lions’ Den",
+      "file": "chapters/ch_107.txt",
+      "words": 2613
+    },
+    {
+      "chapter": 108,
+      "volume": "VOLUME FIVE",
+      "title": "The Judge",
+      "file": "chapters/ch_108.txt",
+      "words": 3409
+    },
+    {
+      "chapter": 109,
+      "volume": "VOLUME FIVE",
+      "title": "The Assizes",
+      "file": "chapters/ch_109.txt",
+      "words": 1973
+    },
+    {
+      "chapter": 110,
+      "volume": "VOLUME FIVE",
+      "title": "The Indictment",
+      "file": "chapters/ch_110.txt",
+      "words": 2574
+    },
+    {
+      "chapter": 111,
+      "volume": "VOLUME FIVE",
+      "title": "Expiation",
+      "file": "chapters/ch_111.txt",
+      "words": 3045
+    },
+    {
+      "chapter": 112,
+      "volume": "VOLUME FIVE",
+      "title": "The Departure",
+      "file": "chapters/ch_112.txt",
+      "words": 5163
+    },
+    {
+      "chapter": 113,
+      "volume": "VOLUME FIVE",
+      "title": "The Past",
+      "file": "chapters/ch_113.txt",
+      "words": 4210
+    },
+    {
+      "chapter": 114,
+      "volume": "VOLUME FIVE",
+      "title": "Peppino",
+      "file": "chapters/ch_114.txt",
+      "words": 3707
+    },
+    {
+      "chapter": 115,
+      "volume": "VOLUME FIVE",
+      "title": "Luigi Vampa’s Bill of Fare",
+      "file": "chapters/ch_115.txt",
+      "words": 2143
+    },
+    {
+      "chapter": 116,
+      "volume": "VOLUME FIVE",
+      "title": "The Pardon",
+      "file": "chapters/ch_116.txt",
+      "words": 1700
+    },
+    {
+      "chapter": 117,
+      "volume": "VOLUME FIVE",
+      "title": "The Fifth of October",
+      "file": "chapters/ch_117.txt",
+      "words": 4897
+    }
+  ]
+}
