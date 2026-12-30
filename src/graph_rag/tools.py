@@ -101,7 +101,7 @@ class GraphTools:
                     device = "cuda"
             self._embedder = SentenceTransformer(embed_model, device=device)
 
-    def search_passages(self, query: str, start_ch: int | None = None, end_ch: int | None = None, top_k: int = 5) -> dict:
+    def search_passages(self, query: str, start_ch: int | None = None, end_ch: int | None = None, top_k: int = 4) -> dict:
         self._ensure_vector()
         where = None
         conds = []
@@ -184,7 +184,7 @@ class GraphTools:
             ).fetchall()
         return {"type": etype, "total_matching": total, "shown": len(rows), "entities": [dict(r) for r in rows]}
 
-    def get_entity_profile(self, name: str, start_ch: int | None = None, end_ch: int | None = None, limit: int = 30) -> dict:
+    def get_entity_profile(self, name: str, start_ch: int | None = None, end_ch: int | None = None, limit: int = 15) -> dict:
         with self._open_db() as conn:
             matches = _resolve_node(conn, name, start_ch, end_ch)
             if not matches:
@@ -193,8 +193,8 @@ class GraphTools:
             node = matches[0]
             nid = node["id"]
             aliases = [
-                r["alias_display"]
-                for r in conn.execute("SELECT alias_display FROM node_aliases WHERE node_id = ? ORDER BY first_chapter", (nid,)).fetchall()
+                {"name": r["alias_display"], "first_ch": r["first_chapter"]}
+                for r in conn.execute("SELECT alias_display, first_chapter FROM node_aliases WHERE node_id = ? ORDER BY first_chapter", (nid,)).fetchall()
             ]
             ch_sql, ch_params = _chapter_filter("chapter", start_ch, end_ch)
             ch_extra = f" AND {ch_sql}" if ch_sql else ""
@@ -206,25 +206,40 @@ class GraphTools:
             e_extra = f" AND {e_sql}" if e_sql else ""
             rels = conn.execute(
                 f"""
-                SELECT e.chapter, e.relation, e.source_id, s.canonical_name AS source_name,
-                       e.target_id, t.canonical_name AS target_name, e.surface_src, e.surface_tgt, e.evidence
+                SELECT e.chapter, s.canonical_name AS src, e.relation, t.canonical_name AS tgt, e.evidence
                 FROM edges e
                 JOIN nodes s ON s.id = e.source_id
                 JOIN nodes t ON t.id = e.target_id
-                WHERE (e.source_id = ? OR e.target_id = ?) AND e.relation != 'NEXT_EVENT'{e_extra}
+                WHERE (e.source_id = ? OR e.target_id = ?)
+                  AND e.relation NOT IN ('NEXT_EVENT', 'PARTICIPATED_IN', 'HAPPENED_AT', 'INVOLVED_ITEM'){e_extra}
                 ORDER BY e.chapter
                 LIMIT ?
                 """,
                 [nid, nid] + e_params + [int(limit)],
             ).fetchall()
+            compact_rels = [
+                {
+                    "ch": r["chapter"],
+                    "src": r["src"],
+                    "rel": r["relation"],
+                    "tgt": r["tgt"],
+                    "ev": (r["evidence"] or "")[:120],
+                }
+                for r in rels
+            ]
             return {
                 "found": True,
-                "node": node,
+                "id": node["id"],
+                "type": node["type"],
+                "canonical_name": node["canonical_name"],
+                "description": node["description"],
                 "other_matches": [m["id"] for m in matches[1:]],
+                "alias_count": len(aliases),
                 "aliases": aliases,
                 "chapter_count": len(chapters),
-                "chapters": chapters,
-                "relations": [dict(r) for r in rels],
+                "chapter_span": [chapters[0], chapters[-1]] if chapters else [],
+                "sample_chapters": chapters[:15],
+                "relations": compact_rels,
             }
 
     def get_timeline(
@@ -233,7 +248,7 @@ class GraphTools:
         location: str | None = None,
         start_ch: int | None = None,
         end_ch: int | None = None,
-        limit: int = 30,
+        limit: int = 20,
     ) -> dict:
         with self._open_db() as conn:
             conds = ["n.type = 'event'"]
@@ -347,7 +362,7 @@ TOOL_SCHEMAS = [
                     "query": {"type": "string", "description": "Short English search query"},
                     "start_ch": {"type": "integer"},
                     "end_ch": {"type": "integer"},
-                    "top_k": {"type": "integer", "default": 5},
+                    "top_k": {"type": "integer", "default": 4},
                 },
                 "required": ["query"],
             },
@@ -397,7 +412,7 @@ TOOL_SCHEMAS = [
                     "name": {"type": "string"},
                     "start_ch": {"type": "integer"},
                     "end_ch": {"type": "integer"},
-                    "limit": {"type": "integer", "default": 30},
+                    "limit": {"type": "integer", "default": 15},
                 },
                 "required": ["name"],
             },
@@ -415,7 +430,7 @@ TOOL_SCHEMAS = [
                     "location": {"type": "string"},
                     "start_ch": {"type": "integer"},
                     "end_ch": {"type": "integer"},
-                    "limit": {"type": "integer", "default": 30},
+                    "limit": {"type": "integer", "default": 20},
                 },
             },
         },

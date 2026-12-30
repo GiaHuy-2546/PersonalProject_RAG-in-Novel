@@ -1,0 +1,82 @@
+[
+  {
+    "id": "g01_fact_pharaon",
+    "lang": "vi",
+    "category": "fact",
+    "expected_tools": ["search_passages"],
+    "question": "Con tàu Edmond Dantès làm thuyền phó ở đầu truyện tên là gì và đi từ những cảng nào tới Marseilles?",
+    "expected_answer": "Con tàu ba buồm tên là Pharaon, đến từ Smyrna, Trieste và Naples (chương 1)."
+  },
+  {
+    "id": "g02_aliases_dantes",
+    "lang": "vi",
+    "category": "alias",
+    "expected_tools": ["get_entity_profile"],
+    "question": "Edmond Dantès có những cách gọi và thân phận cải trang nào đáng chú ý trong truyện?",
+    "expected_answer": "Nêu được nhiều thân phận/cách gọi chính: Edmond Dantès / Dantès, Count of Monte Cristo / Monte Cristo, Abbé Busoni, Lord Wilmore, Sinbad the Sailor (hoặc Signor Sinbad), Zaccone, Giacomo Busoni."
+  },
+  {
+    "id": "g03_top_locations",
+    "lang": "vi",
+    "category": "count_list",
+    "expected_tools": ["list_entities"],
+    "question": "Liệt kê 5 địa điểm xuất hiện trong nhiều chương nhất của cả quyển truyện kèm số chương.",
+    "expected_answer": "Theo đồ thị: Marseilles (51 chương), Paris (48), Rome (30), Château d'If (27), Auteuil (23)."
+  },
+  {
+    "id": "g04_top_characters",
+    "lang": "en",
+    "category": "count_list",
+    "expected_tools": ["list_entities"],
+    "question": "Which 5 characters appear in the most chapters across the entire novel, and how many chapters each?",
+    "expected_answer": "Edmond Dantès (97), Villefort (59), Danglars (46), Albert de Morcerf (38), Morrel (37)."
+  },
+  {
+    "id": "g05_summary_escape_arc",
+    "lang": "vi",
+    "category": "summary",
+    "expected_tools": ["get_chapter_summary"],
+    "question": "Tóm tắt diễn biến chính của Edmond Dantès từ chương 15 đến chương 21 (gặp Abbé Faria và vượt ngục).",
+    "expected_answer": "Dantès gặp tu sĩ Abbé Faria (phòng 27), được Faria dạy học và tiết lộ bí mật kho báu dòng họ Spada trên đảo Monte Cristo; sau khi Faria qua đời sau cơn đột quỵ thứ ba, Dantès tráo chỗ vào bao tải liệm, bị ném xuống biển và thoát được tới đảo Tiboulen."
+  },
+  {
+    "id": "g06_timeline_ch1_8",
+    "lang": "en",
+    "category": "timeline",
+    "expected_tools": ["get_timeline"],
+    "question": "Give a brief chronological timeline of key events involving Edmond Dantès from Chapter 1 to Chapter 8.",
+    "expected_answer": "Chronological milestones across Ch 1-8: Pharaon arrives at Marseilles (Ch 1), visits his father and Mercédès (Ch 2-3), Danglars/Fernand conspire against him (Ch 4), arrested at his marriage feast (Ch 5), interrogated by Villefort (Ch 7), imprisoned at the Château d'If (Ch 8)."
+  },
+  {
+    "id": "g07_connection_haydee_danglars",
+    "lang": "vi",
+    "category": "connection",
+    "expected_tools": ["find_connections"],
+    "question": "Haydée và Danglars liên hệ với nhau qua nhân vật trung gian nào?",
+    "expected_answer": "Liên hệ qua trung gian Edmond Dantès / Bá tước Monte Cristo (2 bước)."
+  },
+  {
+    "id": "g08_detail_cells",
+    "lang": "vi",
+    "category": "detail_crosslingual",
+    "expected_tools": ["search_passages"],
+    "question": "Trong ngục Château d'If, số buồng giam của Edmond Dantès và tu sĩ Faria lần lượt là bao nhiêu?",
+    "expected_answer": "Số 34 (Edmond Dantès) và số 27 (Abbé Faria)."
+  },
+  {
+    "id": "g09_detail_brucine",
+    "lang": "en",
+    "category": "detail",
+    "expected_tools": ["search_passages"],
+    "question": "What poison did Noirtier mix into Valentine's medicine to build up her resistance against poisoning?",
+    "expected_answer": "Brucine."
+  },
+  {
+    "id": "g10_unanswerable",
+    "lang": "vi",
+    "category": "unanswerable",
+    "expected_tools": [],
+    "question": "Trong truyện, Edmond Dantès đã mua một chiếc ô tô màu gì khi sống ở Paris?",
+    "expected_answer": "ABSTAIN: Thông tin không có trong tài liệu / không thể trả lời (truyện thế kỷ 19, không đề cập ô tô)."
+  }
+]
