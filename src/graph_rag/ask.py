@@ -122,12 +122,31 @@ def ask(question: str, client: Groq, model: str, tools: GraphTools, verbose: boo
                 "content": content,
             })
 
-    # Final forced answer without tools so we never end with a dead "max steps" message.
+    # Final forced answer with a tool-free system prompt (prevents Groq 400 tool_use_failed).
+    gathered = "\n\n".join(
+        str(m.get("content", ""))[:1800] for m in messages if m.get("role") == "tool"
+    )
+    final_messages = [
+        {
+            "role": "system",
+            "content": (
+                "You are a helpful literary Q&A assistant. "
+                "Reply in the same language as the user's question (Vietnamese or English). "
+                "Answer ONLY using the excerpts provided below. "
+                "If the excerpts do not contain the requested information, state that clearly. "
+                "Do NOT call any tools."
+            ),
+        },
+        {
+            "role": "user",
+            "content": f"Excerpts:\n{gathered[:14000]}\n\nQuestion: {question}",
+        },
+    ]
     final = call_groq_with_retry(
         client,
         model=model,
         temperature=0.2,
-        messages=trim_messages(messages) + [{"role": "user", "content": "Please provide your final answer now based only on the tool outputs above. If the information is not present, say so clearly."}],
+        messages=final_messages,
     )
     msg_out = (final.choices[0].message.content or "").strip() or "Không tìm thấy đủ thông tin trong dữ liệu."
     if verbose:

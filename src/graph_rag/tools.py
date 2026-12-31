@@ -1,15 +1,71 @@
 """Simple SQLite + ChromaDB tools for the novel GraphRAG chatbot."""
 
 import json
+import math
 import re
 import sqlite3
 import unicodedata
-from collections import deque
+from collections import Counter, deque
 from pathlib import Path
 
 GRAPH_DB_PATH = Path("data/graph_rag/graph.db")
 CHROMA_DIR = Path("data/basic_rag/chroma")
+CLEAN_DIR = Path("clean")
 COLLECTION_NAME = "novels"
+TOKEN_RE = re.compile(r"[a-z0-9]+")
+
+
+def _tokenize(text: str) -> list[str]:
+    norm = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode("ascii").lower()
+    return TOKEN_RE.findall(norm)
+
+
+class SimpleBM25:
+    """Tiny zero-dependency BM25 index over chunks.jsonl (includes chapter titles)."""
+
+    def __init__(self, docs: list[dict], k1: float = 1.5, b: float = 0.75):
+        self.docs = docs
+        self.k1 = k1
+        self.b = b
+        self.tfs: list[Counter] = []
+        self.lens: list[int] = []
+        df: Counter = Counter()
+
+        for d in docs:
+            m = d["metadata"]
+            searchable = f"{m['volume']} Chapter {m['chapter']} {m['chapter_title']} {d['text']}"
+            tokens = _tokenize(searchable)
+            tf = Counter(tokens)
+            self.tfs.append(tf)
+            self.lens.append(len(tokens))
+            for term in tf:
+                df[term] += 1
+
+        n = len(docs)
+        self.avgdl = (sum(self.lens) / n) if n else 1.0
+        self.idf = {t: math.log((n - f + 0.5) / (f + 0.5) + 1.0) for t, f in df.items()}
+
+    def search(self, query: str, top_k: int = 12, start_ch: int | None = None, end_ch: int | None = None) -> list[dict]:
+        q_tokens = _tokenize(query)
+        if not q_tokens:
+            return []
+        scored: list[tuple[float, dict]] = []
+        for doc, tf, dl in zip(self.docs, self.tfs, self.lens):
+            ch = doc["metadata"]["chapter"]
+            if start_ch is not None and ch < start_ch:
+                continue
+            if end_ch is not None and ch > end_ch:
+                continue
+            score = 0.0
+            for term in q_tokens:
+                f = tf.get(term, 0)
+                if f:
+                    denom = f + self.k1 * (1.0 - self.b + self.b * dl / self.avgdl)
+                    score += self.idf.get(term, 0.0) * (f * (self.k1 + 1.0)) / denom
+            if score > 0:
+                scored.append((score, doc))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return [d for _, d in scored[:top_k]]
 
 
 def normalize_alias(name: str) -> str:
@@ -71,11 +127,23 @@ def _chapter_filter(col_name: str, start_ch: int | None, end_ch: int | None) -> 
 class GraphTools:
     """Wraps graph SQLite queries + lazy ChromaDB passage search."""
 
-    def __init__(self, graph_db: Path = GRAPH_DB_PATH, chroma_dir: Path = CHROMA_DIR):
+    def __init__(self, graph_db: Path = GRAPH_DB_PATH, chroma_dir: Path = CHROMA_DIR, clean_dir: Path = CLEAN_DIR):
         self.graph_db = graph_db
         self.chroma_dir = chroma_dir
+        self.clean_dir = clean_dir
         self._embedder = None
         self._chroma_col = None
+        self._bm25: SimpleBM25 | None = None
+
+    def _ensure_bm25(self) -> SimpleBM25:
+        if self._bm25 is None:
+            docs: list[dict] = []
+            for path in sorted(self.clean_dir.glob("*/chunks.jsonl")):
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        docs.append(json.loads(line))
+            self._bm25 = SimpleBM25(docs)
+        return self._bm25
 
     def _open_db(self) -> sqlite3.Connection:
         if not self.graph_db.exists():
@@ -102,7 +170,10 @@ class GraphTools:
             self._embedder = SentenceTransformer(embed_model, device=device)
 
     def search_passages(self, query: str, start_ch: int | None = None, end_ch: int | None = None, top_k: int = 4) -> dict:
+        """Hybrid search (Vector + BM25 fused with Reciprocal Rank Fusion)."""
         self._ensure_vector()
+        bm25 = self._ensure_bm25()
+
         where = None
         conds = []
         if start_ch is not None:
@@ -114,18 +185,49 @@ class GraphTools:
         elif len(conds) > 1:
             where = {"$and": conds}
 
+        fetch_k = max(12, int(top_k) * 3)
         emb = self._embedder.encode([query], normalize_embeddings=True).tolist()
-        res = self._chroma_col.query(query_embeddings=emb, n_results=int(top_k), where=where)
-        items = []
-        for doc, m, d in zip(res["documents"][0], res["metadatas"][0], res["distances"][0]):
-            items.append({
+        res = self._chroma_col.query(query_embeddings=emb, n_results=fetch_k, where=where)
+
+        # Build Reciprocal Rank Fusion (RRF) map keyed by chunk id
+        rrf_scores: dict[str, float] = {}
+        payload: dict[str, dict] = {}
+        k_rrf = 60.0
+
+        for rank, (cid, doc, m, d) in enumerate(
+            zip(res["ids"][0], res["documents"][0], res["metadatas"][0], res["distances"][0]), 1
+        ):
+            rrf_scores[cid] = rrf_scores.get(cid, 0.0) + 1.0 / (k_rrf + rank)
+            payload[cid] = {
                 "volume": m["volume"],
                 "chapter": m["chapter"],
                 "chapter_title": m["chapter_title"],
-                "distance": round(d, 3),
+                "vec_dist": round(d, 3),
                 "text": doc,
-            })
-        return {"query": query, "results": items}
+            }
+
+        bm25_hits = bm25.search(
+            query,
+            top_k=fetch_k,
+            start_ch=int(start_ch) if start_ch is not None else None,
+            end_ch=int(end_ch) if end_ch is not None else None,
+        )
+        for rank, doc in enumerate(bm25_hits, 1):
+            cid = doc["id"]
+            m = doc["metadata"]
+            rrf_scores[cid] = rrf_scores.get(cid, 0.0) + 1.0 / (k_rrf + rank)
+            if cid not in payload:
+                payload[cid] = {
+                    "volume": m["volume"],
+                    "chapter": m["chapter"],
+                    "chapter_title": m["chapter_title"],
+                    "vec_dist": None,
+                    "text": doc["text"],
+                }
+
+        top_ids = sorted(rrf_scores, key=lambda cid: rrf_scores[cid], reverse=True)[: int(top_k)]
+        items = [{**payload[cid], "rrf": round(rrf_scores[cid], 4)} for cid in top_ids]
+        return {"query": query, "mode": "hybrid_vector_bm25", "results": items}
 
     def get_chapter_summary(self, start_ch: int, end_ch: int | None = None) -> dict:
         end = end_ch if end_ch is not None else start_ch
